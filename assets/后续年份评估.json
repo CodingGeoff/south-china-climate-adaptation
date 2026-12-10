@@ -1,0 +1,41 @@
+{
+  "protocol": "PROTOCOL.md#后续年份比较",
+  "species": "Orthotomus sutorius",
+  "training_years": "1980–2024",
+  "test_year": 2025,
+  "old_input_sha256": "8d625097f12116c4cb77cc06004f841da3d00ba9e89e54b87de640b908fd312f",
+  "new_input_sha256": "773b7fd4a57b8bef4f20a492780568c2b7b5f370b1966ae48ddd9318f1913596",
+  "old_cleaning": {
+    "input": 5000,
+    "unknown_establishment_retained": 5000,
+    "unknown_uncertainty_retained": 4802,
+    "retained_grid_cells": 399,
+    "poor_uncertainty": 26,
+    "duplicate_cell": 4575
+  },
+  "new_cleaning": {
+    "input": 3199,
+    "unknown_establishment_retained": 3199,
+    "retained_grid_cells": 305,
+    "poor_uncertainty": 33,
+    "duplicate_cell": 2861,
+    "unknown_uncertainty_retained": 3038
+  },
+  "train_presence": 399,
+  "train_background": 2000,
+  "test_presence": 61,
+  "test_background": 2000,
+  "forest_auc": 0.8570368852459016,
+  "forest_average_precision": 0.14165780299737524,
+  "distance_null_auc": 0.8573729508196721,
+  "status": "ok",
+  "note": "Later observations, same aggregator; not independently collected presence-absence survey. Excludes all training cells.",
+  "fetch": {
+    "total_api_at_query": 3199,
+    "downloaded": 3199,
+    "truncated_at_limit": false,
+    "queried_utc": "2026-12-10T03:17:39.800984+00:00",
+    "query_geometry": "POLYGON((103 17,123 17,123 30,103 30,103 17))",
+    "query_years": "2025,2025"
+  }
+}

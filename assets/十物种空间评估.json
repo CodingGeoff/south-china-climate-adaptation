@@ -1,0 +1,2342 @@
+{
+  "protocol": "PROTOCOL.md",
+  "species_order": [
+    "Pycnonotus aurigaster",
+    "Copsychus saularis",
+    "Orthotomus sutorius",
+    "Spilopelia chinensis",
+    "Acridotheres cristatellus",
+    "Prinia inornata",
+    "Dendrocitta formosae",
+    "Parus minor",
+    "Zosterops simplex",
+    "Egretta garzetta"
+  ],
+  "seed": 2026,
+  "bounds": [
+    103,
+    17,
+    123,
+    30
+  ],
+  "samples": "GBIF CN geometry/year filter, first up to 5000 records; dynamic snapshot",
+  "candidates": [
+    {
+      "species": "Pycnonotus aurigaster",
+      "input_sha256": "bd13acec677156b661e17dc9016139c4890250cdfc90995f47c2d8028179fb6c",
+      "cleaning_counts": {
+        "input": 5000,
+        "unknown_establishment_retained": 5000,
+        "unknown_uncertainty_retained": 4703,
+        "retained_grid_cells": 494,
+        "duplicate_cell": 4481,
+        "poor_uncertainty": 25
+      },
+      "presence_cells": 494,
+      "background_cells": 2000,
+      "training_presence": 338,
+      "holdout_presence": 156,
+      "training_blocks": 49,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 226,
+          "test_presence": 112,
+          "test_background": 256,
+          "train_blocks": 39,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7121930803571428,
+              "average_precision": 0.483069770904869
+            },
+            "forest": {
+              "auc": 0.7946951729910714,
+              "average_precision": 0.5911350555322717
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 260,
+          "test_presence": 78,
+          "test_background": 290,
+          "train_blocks": 39,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6349690539345711,
+              "average_precision": 0.274729039022934
+            },
+            "forest": {
+              "auc": 0.6853448275862069,
+              "average_precision": 0.36667234216453604
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 292,
+          "test_presence": 46,
+          "test_background": 322,
+          "train_blocks": 39,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7757899000810153,
+              "average_precision": 0.24708852574776843
+            },
+            "forest": {
+              "auc": 0.7234674588171752,
+              "average_precision": 0.29331703222015004
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 281,
+          "test_presence": 57,
+          "test_background": 312,
+          "train_blocks": 40,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7074336482231218,
+              "average_precision": 0.2881485204645638
+            },
+            "forest": {
+              "auc": 0.692195231668916,
+              "average_precision": 0.21658927844789444
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 293,
+          "test_presence": 45,
+          "test_background": 322,
+          "train_blocks": 39,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6385783298826776,
+              "average_precision": 0.19978717231650203
+            },
+            "forest": {
+              "auc": 0.6266045548654244,
+              "average_precision": 0.2380762527291002
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.7044614491857587,
+      "cv_gate_passed": true,
+      "cv_gate_reason": "Exploratory CV gate passed; independent field validation still required.",
+      "comparison": {
+        "spatial": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 226,
+              "test_presence": 112,
+              "test_background": 256,
+              "status": "ok",
+              "forest_auc": 0.7946951729910714,
+              "distance_null_auc": 0.8047921316964286
+            },
+            {
+              "fold": 2,
+              "train_presence": 260,
+              "test_presence": 78,
+              "test_background": 290,
+              "status": "ok",
+              "forest_auc": 0.6853448275862069,
+              "distance_null_auc": 0.7318302387267904
+            },
+            {
+              "fold": 3,
+              "train_presence": 292,
+              "test_presence": 46,
+              "test_background": 322,
+              "status": "ok",
+              "forest_auc": 0.7234674588171752,
+              "distance_null_auc": 0.7673507966513637
+            },
+            {
+              "fold": 4,
+              "train_presence": 281,
+              "test_presence": 57,
+              "test_background": 312,
+              "status": "ok",
+              "forest_auc": 0.692195231668916,
+              "distance_null_auc": 0.5898560503823662
+            },
+            {
+              "fold": 5,
+              "train_presence": 293,
+              "test_presence": 45,
+              "test_background": 322,
+              "status": "ok",
+              "forest_auc": 0.6266045548654244,
+              "distance_null_auc": 0.6851621808143546
+            }
+          ],
+          "mean_forest_auc": 0.7044614491857587,
+          "mean_distance_null_auc": 0.7157982796542607
+        },
+        "random": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 270,
+              "test_presence": 68,
+              "test_background": 300,
+              "status": "ok",
+              "forest_auc": 0.8543627450980392,
+              "distance_null_auc": 0.8785294117647058
+            },
+            {
+              "fold": 2,
+              "train_presence": 270,
+              "test_presence": 68,
+              "test_background": 300,
+              "status": "ok",
+              "forest_auc": 0.831078431372549,
+              "distance_null_auc": 0.8515931372549019
+            },
+            {
+              "fold": 3,
+              "train_presence": 270,
+              "test_presence": 68,
+              "test_background": 300,
+              "status": "ok",
+              "forest_auc": 0.7875245098039215,
+              "distance_null_auc": 0.8677941176470588
+            },
+            {
+              "fold": 4,
+              "train_presence": 271,
+              "test_presence": 67,
+              "test_background": 301,
+              "status": "ok",
+              "forest_auc": 0.8207219715376606,
+              "distance_null_auc": 0.8816135270491396
+            },
+            {
+              "fold": 5,
+              "train_presence": 271,
+              "test_presence": 67,
+              "test_background": 301,
+              "status": "ok",
+              "forest_auc": 0.8190112560122973,
+              "distance_null_auc": 0.8577130956513116
+            }
+          ],
+          "mean_forest_auc": 0.8225397827648935,
+          "mean_distance_null_auc": 0.8674486578734235
+        }
+      },
+      "fetch": {
+        "total_api_at_query": 5655,
+        "downloaded": 5000,
+        "truncated_at_limit": true,
+        "queried_utc": "2026-12-10T03:11:48.242751+00:00",
+        "query_geometry": "POLYGON((103 17,123 17,123 30,103 30,103 17))",
+        "query_years": "1980,2024"
+      }
+    },
+    {
+      "species": "Copsychus saularis",
+      "input_sha256": "c4e6ddc65a26fb465f956d40705ecf77e1e10ceb873c980a0291ffefc6caf49e",
+      "cleaning_counts": {
+        "input": 5000,
+        "unknown_establishment_retained": 5000,
+        "unknown_uncertainty_retained": 4738,
+        "retained_grid_cells": 588,
+        "duplicate_cell": 4388,
+        "poor_uncertainty": 24
+      },
+      "presence_cells": 588,
+      "background_cells": 2000,
+      "training_presence": 452,
+      "holdout_presence": 136,
+      "training_blocks": 49,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 333,
+          "test_presence": 119,
+          "test_background": 275,
+          "train_blocks": 39,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6243239113827349,
+              "average_precision": 0.4054871690108783
+            },
+            "forest": {
+              "auc": 0.6201986249045073,
+              "average_precision": 0.42313116466157774
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 373,
+          "test_presence": 79,
+          "test_background": 315,
+          "train_blocks": 39,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6550934297769742,
+              "average_precision": 0.3313056232714109
+            },
+            "forest": {
+              "auc": 0.6329716696805304,
+              "average_precision": 0.25696769593071855
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 360,
+          "test_presence": 92,
+          "test_background": 301,
+          "train_blocks": 39,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6385959843998267,
+              "average_precision": 0.3019658643620035
+            },
+            "forest": {
+              "auc": 0.6001372237469305,
+              "average_precision": 0.3217336137005189
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 390,
+          "test_presence": 62,
+          "test_background": 331,
+          "train_blocks": 39,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6204560958970861,
+              "average_precision": 0.1947262826090958
+            },
+            "forest": {
+              "auc": 0.5938017737062664,
+              "average_precision": 0.1835580195973976
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 352,
+          "test_presence": 100,
+          "test_background": 293,
+          "train_blocks": 40,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6219795221843003,
+              "average_precision": 0.3361823763491277
+            },
+            "forest": {
+              "auc": 0.5531740614334472,
+              "average_precision": 0.2778053467473362
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.6000566706943363,
+      "cv_gate_passed": false,
+      "cv_gate_reason": "Spatial CV gate failed: mean AUC < 0.70 or some fold < 0.50.",
+      "comparison": {
+        "spatial": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 333,
+              "test_presence": 119,
+              "test_background": 275,
+              "status": "ok",
+              "forest_auc": 0.6201986249045073,
+              "distance_null_auc": 0.7362414056531703
+            },
+            {
+              "fold": 2,
+              "train_presence": 373,
+              "test_presence": 79,
+              "test_background": 315,
+              "status": "ok",
+              "forest_auc": 0.6329716696805304,
+              "distance_null_auc": 0.6181635523407676
+            },
+            {
+              "fold": 3,
+              "train_presence": 360,
+              "test_presence": 92,
+              "test_background": 301,
+              "status": "ok",
+              "forest_auc": 0.6001372237469305,
+              "distance_null_auc": 0.6285750397226637
+            },
+            {
+              "fold": 4,
+              "train_presence": 390,
+              "test_presence": 62,
+              "test_background": 331,
+              "status": "ok",
+              "forest_auc": 0.5938017737062664,
+              "distance_null_auc": 0.7749244712990937
+            },
+            {
+              "fold": 5,
+              "train_presence": 352,
+              "test_presence": 100,
+              "test_background": 293,
+              "status": "ok",
+              "forest_auc": 0.5531740614334472,
+              "distance_null_auc": 0.6608532423208191
+            }
+          ],
+          "mean_forest_auc": 0.6000566706943363,
+          "mean_distance_null_auc": 0.6837515422673028
+        },
+        "random": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 361,
+              "test_presence": 91,
+              "test_background": 303,
+              "status": "ok",
+              "forest_auc": 0.7278678417292278,
+              "distance_null_auc": 0.8036666303993037
+            },
+            {
+              "fold": 2,
+              "train_presence": 361,
+              "test_presence": 91,
+              "test_background": 303,
+              "status": "ok",
+              "forest_auc": 0.7634823921952635,
+              "distance_null_auc": 0.813041743734813
+            },
+            {
+              "fold": 3,
+              "train_presence": 362,
+              "test_presence": 90,
+              "test_background": 303,
+              "status": "ok",
+              "forest_auc": 0.7581958195819583,
+              "distance_null_auc": 0.8407040704070408
+            },
+            {
+              "fold": 4,
+              "train_presence": 362,
+              "test_presence": 90,
+              "test_background": 303,
+              "status": "ok",
+              "forest_auc": 0.7198569856985699,
+              "distance_null_auc": 0.8226622662266226
+            },
+            {
+              "fold": 5,
+              "train_presence": 362,
+              "test_presence": 90,
+              "test_background": 303,
+              "status": "ok",
+              "forest_auc": 0.7760176017601761,
+              "distance_null_auc": 0.8109644297763111
+            }
+          ],
+          "mean_forest_auc": 0.7490841281930392,
+          "mean_distance_null_auc": 0.8182078281088183
+        }
+      },
+      "fetch": {
+        "total_api_at_query": 16715,
+        "downloaded": 5000,
+        "truncated_at_limit": true,
+        "queried_utc": "2026-12-10T03:12:01.945463+00:00",
+        "query_geometry": "POLYGON((103 17,123 17,123 30,103 30,103 17))",
+        "query_years": "1980,2024"
+      }
+    },
+    {
+      "species": "Orthotomus sutorius",
+      "input_sha256": "8d625097f12116c4cb77cc06004f841da3d00ba9e89e54b87de640b908fd312f",
+      "cleaning_counts": {
+        "input": 5000,
+        "unknown_establishment_retained": 5000,
+        "unknown_uncertainty_retained": 4802,
+        "retained_grid_cells": 399,
+        "poor_uncertainty": 26,
+        "duplicate_cell": 4575
+      },
+      "presence_cells": 399,
+      "background_cells": 2000,
+      "training_presence": 262,
+      "holdout_presence": 137,
+      "training_blocks": 48,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 185,
+          "test_presence": 77,
+          "test_background": 283,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7790831077050159,
+              "average_precision": 0.5877441548142204
+            },
+            "forest": {
+              "auc": 0.748955991005461,
+              "average_precision": 0.4238895357719955
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 219,
+          "test_presence": 43,
+          "test_background": 318,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6802691238847447,
+              "average_precision": 0.19325077456640763
+            },
+            "forest": {
+              "auc": 0.7838233143191458,
+              "average_precision": 0.28317335991709647
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 218,
+          "test_presence": 44,
+          "test_background": 317,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6888442787496415,
+              "average_precision": 0.21004004961921602
+            },
+            "forest": {
+              "auc": 0.7765987955262401,
+              "average_precision": 0.3055127211762181
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 201,
+          "test_presence": 61,
+          "test_background": 299,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7486156039256538,
+              "average_precision": 0.3609442442221445
+            },
+            "forest": {
+              "auc": 0.8125719611820823,
+              "average_precision": 0.45822019957452736
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 225,
+          "test_presence": 37,
+          "test_background": 323,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.5932557944941845,
+              "average_precision": 0.1193410122340364
+            },
+            "forest": {
+              "auc": 0.7260480294536023,
+              "average_precision": 0.20273837434117437
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.7695996182973063,
+      "cv_gate_passed": true,
+      "cv_gate_reason": "Exploratory CV gate passed; independent field validation still required.",
+      "comparison": {
+        "spatial": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 185,
+              "test_presence": 77,
+              "test_background": 283,
+              "status": "ok",
+              "forest_auc": 0.748955991005461,
+              "distance_null_auc": 0.8418383736404937
+            },
+            {
+              "fold": 2,
+              "train_presence": 219,
+              "test_presence": 43,
+              "test_background": 318,
+              "status": "ok",
+              "forest_auc": 0.7838233143191458,
+              "distance_null_auc": 0.799327190288138
+            },
+            {
+              "fold": 3,
+              "train_presence": 218,
+              "test_presence": 44,
+              "test_background": 317,
+              "status": "ok",
+              "forest_auc": 0.7765987955262401,
+              "distance_null_auc": 0.7753799827932321
+            },
+            {
+              "fold": 4,
+              "train_presence": 201,
+              "test_presence": 61,
+              "test_background": 299,
+              "status": "ok",
+              "forest_auc": 0.8125719611820823,
+              "distance_null_auc": 0.8338724710784583
+            },
+            {
+              "fold": 5,
+              "train_presence": 225,
+              "test_presence": 37,
+              "test_background": 323,
+              "status": "ok",
+              "forest_auc": 0.7260480294536023,
+              "distance_null_auc": 0.7331604049870304
+            }
+          ],
+          "mean_forest_auc": 0.7695996182973063,
+          "mean_distance_null_auc": 0.7967156845574705
+        },
+        "random": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 209,
+              "test_presence": 53,
+              "test_background": 308,
+              "status": "ok",
+              "forest_auc": 0.8544780691007107,
+              "distance_null_auc": 0.9069468267581475
+            },
+            {
+              "fold": 2,
+              "train_presence": 209,
+              "test_presence": 53,
+              "test_background": 308,
+              "status": "ok",
+              "forest_auc": 0.8763783386424896,
+              "distance_null_auc": 0.9168096054888508
+            },
+            {
+              "fold": 3,
+              "train_presence": 210,
+              "test_presence": 52,
+              "test_background": 308,
+              "status": "ok",
+              "forest_auc": 0.829483016983017,
+              "distance_null_auc": 0.8859577922077921
+            },
+            {
+              "fold": 4,
+              "train_presence": 210,
+              "test_presence": 52,
+              "test_background": 308,
+              "status": "ok",
+              "forest_auc": 0.8434065934065935,
+              "distance_null_auc": 0.9094030969030968
+            },
+            {
+              "fold": 5,
+              "train_presence": 210,
+              "test_presence": 52,
+              "test_background": 308,
+              "status": "ok",
+              "forest_auc": 0.8578296703296704,
+              "distance_null_auc": 0.8904220779220778
+            }
+          ],
+          "mean_forest_auc": 0.8523151376924962,
+          "mean_distance_null_auc": 0.9019078798559932
+        }
+      },
+      "fetch": {
+        "total_api_at_query": 7887,
+        "downloaded": 5000,
+        "truncated_at_limit": true,
+        "queried_utc": "2026-12-10T03:12:24.279049+00:00",
+        "query_geometry": "POLYGON((103 17,123 17,123 30,103 30,103 17))",
+        "query_years": "1980,2024"
+      }
+    },
+    {
+      "species": "Spilopelia chinensis",
+      "input_sha256": "0b658b1e3b948b8f5e8826f9a198318ed841921742334a2e31fc5a2a1b7a67ad",
+      "cleaning_counts": {
+        "input": 5000,
+        "unknown_establishment_retained": 5000,
+        "retained_grid_cells": 651,
+        "unknown_uncertainty_retained": 4856,
+        "duplicate_cell": 4336,
+        "poor_uncertainty": 13
+      },
+      "presence_cells": 650,
+      "background_cells": 2000,
+      "training_presence": 522,
+      "holdout_presence": 128,
+      "training_blocks": 48,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 397,
+          "test_presence": 125,
+          "test_background": 284,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6285352112676057,
+              "average_precision": 0.4777553419323909
+            },
+            "forest": {
+              "auc": 0.6473661971830985,
+              "average_precision": 0.4886835442447113
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 440,
+          "test_presence": 82,
+          "test_background": 327,
+          "train_blocks": 37,
+          "test_blocks": 11,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6058029387633325,
+              "average_precision": 0.24397880649052678
+            },
+            "forest": {
+              "auc": 0.5820466920265532,
+              "average_precision": 0.2592985002599465
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 413,
+          "test_presence": 109,
+          "test_background": 309,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6039606900032659,
+              "average_precision": 0.32084518235617143
+            },
+            "forest": {
+              "auc": 0.5296012588699861,
+              "average_precision": 0.2763778272354812
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 424,
+          "test_presence": 98,
+          "test_background": 311,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7182886016142791,
+              "average_precision": 0.4230881863663999
+            },
+            "forest": {
+              "auc": 0.705558107487368,
+              "average_precision": 0.39606365161563173
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 414,
+          "test_presence": 108,
+          "test_background": 300,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6347222222222223,
+              "average_precision": 0.4341989319869424
+            },
+            "forest": {
+              "auc": 0.6057098765432098,
+              "average_precision": 0.352306610323822
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.6140564264220432,
+      "cv_gate_passed": false,
+      "cv_gate_reason": "Spatial CV gate failed: mean AUC < 0.70 or some fold < 0.50.",
+      "comparison": {
+        "spatial": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 397,
+              "test_presence": 125,
+              "test_background": 284,
+              "status": "ok",
+              "forest_auc": 0.6473661971830985,
+              "distance_null_auc": 0.8116619718309859
+            },
+            {
+              "fold": 2,
+              "train_presence": 440,
+              "test_presence": 82,
+              "test_background": 327,
+              "status": "ok",
+              "forest_auc": 0.5820466920265532,
+              "distance_null_auc": 0.7155776832997687
+            },
+            {
+              "fold": 3,
+              "train_presence": 413,
+              "test_presence": 109,
+              "test_background": 309,
+              "status": "ok",
+              "forest_auc": 0.5296012588699861,
+              "distance_null_auc": 0.5812921231554883
+            },
+            {
+              "fold": 4,
+              "train_presence": 424,
+              "test_presence": 98,
+              "test_background": 311,
+              "status": "ok",
+              "forest_auc": 0.705558107487368,
+              "distance_null_auc": 0.7532154340836013
+            },
+            {
+              "fold": 5,
+              "train_presence": 414,
+              "test_presence": 108,
+              "test_background": 300,
+              "status": "ok",
+              "forest_auc": 0.6057098765432098,
+              "distance_null_auc": 0.7561265432098765
+            }
+          ],
+          "mean_forest_auc": 0.6140564264220432,
+          "mean_distance_null_auc": 0.723574751115944
+        },
+        "random": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 417,
+              "test_presence": 105,
+              "test_background": 306,
+              "status": "ok",
+              "forest_auc": 0.8031434796140678,
+              "distance_null_auc": 0.865406162464986
+            },
+            {
+              "fold": 2,
+              "train_presence": 417,
+              "test_presence": 105,
+              "test_background": 306,
+              "status": "ok",
+              "forest_auc": 0.7696389666977903,
+              "distance_null_auc": 0.849953314659197
+            },
+            {
+              "fold": 3,
+              "train_presence": 418,
+              "test_presence": 104,
+              "test_background": 307,
+              "status": "ok",
+              "forest_auc": 0.7579867201202706,
+              "distance_null_auc": 0.8337822600851917
+            },
+            {
+              "fold": 4,
+              "train_presence": 418,
+              "test_presence": 104,
+              "test_background": 306,
+              "status": "ok",
+              "forest_auc": 0.7613436400201106,
+              "distance_null_auc": 0.8420688788335847
+            },
+            {
+              "fold": 5,
+              "train_presence": 418,
+              "test_presence": 104,
+              "test_background": 306,
+              "status": "ok",
+              "forest_auc": 0.7773692810457516,
+              "distance_null_auc": 0.8421788587229764
+            }
+          ],
+          "mean_forest_auc": 0.7738964174995983,
+          "mean_distance_null_auc": 0.8466778949531871
+        }
+      },
+      "fetch": {
+        "total_api_at_query": 15780,
+        "downloaded": 5000,
+        "truncated_at_limit": true,
+        "queried_utc": "2026-12-10T03:12:39.187068+00:00",
+        "query_geometry": "POLYGON((103 17,123 17,123 30,103 30,103 17))",
+        "query_years": "1980,2024"
+      }
+    },
+    {
+      "species": "Acridotheres cristatellus",
+      "input_sha256": "eebb718caf70fdfe7b34eec7e967e04c2cb0b1de367c251dbfd2da90ea362d8c",
+      "cleaning_counts": {
+        "input": 5000,
+        "unknown_establishment_retained": 5000,
+        "retained_grid_cells": 610,
+        "unknown_uncertainty_retained": 4807,
+        "duplicate_cell": 4372,
+        "poor_uncertainty": 18
+      },
+      "presence_cells": 610,
+      "background_cells": 2000,
+      "training_presence": 481,
+      "holdout_presence": 129,
+      "training_blocks": 48,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 350,
+          "test_presence": 131,
+          "test_background": 274,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7173065136234468,
+              "average_precision": 0.4869409736185071
+            },
+            "forest": {
+              "auc": 0.6511812559202096,
+              "average_precision": 0.458188584273832
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 406,
+          "test_presence": 75,
+          "test_background": 329,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.5643363728470112,
+              "average_precision": 0.2787784490411673
+            },
+            "forest": {
+              "auc": 0.6921985815602837,
+              "average_precision": 0.39793080456919355
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 391,
+          "test_presence": 90,
+          "test_background": 316,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7325246132208157,
+              "average_precision": 0.36113133469735736
+            },
+            "forest": {
+              "auc": 0.6854430379746836,
+              "average_precision": 0.3443641294916934
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 375,
+          "test_presence": 106,
+          "test_background": 295,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6605372561560602,
+              "average_precision": 0.437752036511032
+            },
+            "forest": {
+              "auc": 0.6202910137511992,
+              "average_precision": 0.38071162828430005
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 402,
+          "test_presence": 79,
+          "test_background": 323,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6270721479797782,
+              "average_precision": 0.2739607992433921
+            },
+            "forest": {
+              "auc": 0.6892659795430497,
+              "average_precision": 0.2771862056611527
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.6676759737498851,
+      "cv_gate_passed": false,
+      "cv_gate_reason": "Spatial CV gate failed: mean AUC < 0.70 or some fold < 0.50.",
+      "comparison": {
+        "spatial": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 350,
+              "test_presence": 131,
+              "test_background": 274,
+              "status": "ok",
+              "forest_auc": 0.6511812559202096,
+              "distance_null_auc": 0.7714520532679556
+            },
+            {
+              "fold": 2,
+              "train_presence": 406,
+              "test_presence": 75,
+              "test_background": 329,
+              "status": "ok",
+              "forest_auc": 0.6921985815602837,
+              "distance_null_auc": 0.6981965552178319
+            },
+            {
+              "fold": 3,
+              "train_presence": 391,
+              "test_presence": 90,
+              "test_background": 316,
+              "status": "ok",
+              "forest_auc": 0.6854430379746836,
+              "distance_null_auc": 0.7359001406469761
+            },
+            {
+              "fold": 4,
+              "train_presence": 375,
+              "test_presence": 106,
+              "test_background": 295,
+              "status": "ok",
+              "forest_auc": 0.6202910137511992,
+              "distance_null_auc": 0.6971218420211065
+            },
+            {
+              "fold": 5,
+              "train_presence": 402,
+              "test_presence": 79,
+              "test_background": 323,
+              "status": "ok",
+              "forest_auc": 0.6892659795430497,
+              "distance_null_auc": 0.7697025512403496
+            }
+          ],
+          "mean_forest_auc": 0.6676759737498851,
+          "mean_distance_null_auc": 0.7344746284788438
+        },
+        "random": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 384,
+              "test_presence": 97,
+              "test_background": 307,
+              "status": "ok",
+              "forest_auc": 0.7832365089492596,
+              "distance_null_auc": 0.8209980187380368
+            },
+            {
+              "fold": 2,
+              "train_presence": 385,
+              "test_presence": 96,
+              "test_background": 308,
+              "status": "ok",
+              "forest_auc": 0.8142248376623378,
+              "distance_null_auc": 0.8637885551948051
+            },
+            {
+              "fold": 3,
+              "train_presence": 385,
+              "test_presence": 96,
+              "test_background": 308,
+              "status": "ok",
+              "forest_auc": 0.7764475108225108,
+              "distance_null_auc": 0.8393702651515151
+            },
+            {
+              "fold": 4,
+              "train_presence": 385,
+              "test_presence": 96,
+              "test_background": 307,
+              "status": "ok",
+              "forest_auc": 0.7892406351791532,
+              "distance_null_auc": 0.8425963626492943
+            },
+            {
+              "fold": 5,
+              "train_presence": 385,
+              "test_presence": 96,
+              "test_background": 307,
+              "status": "ok",
+              "forest_auc": 0.8027958740499457,
+              "distance_null_auc": 0.83898276330076
+            }
+          ],
+          "mean_forest_auc": 0.7931890733326414,
+          "mean_distance_null_auc": 0.8411471930068822
+        }
+      },
+      "fetch": {
+        "total_api_at_query": 11403,
+        "downloaded": 5000,
+        "truncated_at_limit": true,
+        "queried_utc": "2026-12-10T03:12:54.203160+00:00",
+        "query_geometry": "POLYGON((103 17,123 17,123 30,103 30,103 17))",
+        "query_years": "1980,2024"
+      }
+    },
+    {
+      "species": "Prinia inornata",
+      "input_sha256": "90847d33e1b99c5cc696759671420202324188936ac3dfe717ad19c12830e1bc",
+      "cleaning_counts": {
+        "input": 5000,
+        "unknown_establishment_retained": 5000,
+        "retained_grid_cells": 665,
+        "unknown_uncertainty_retained": 4809,
+        "duplicate_cell": 4319,
+        "poor_uncertainty": 16
+      },
+      "presence_cells": 665,
+      "background_cells": 2000,
+      "training_presence": 535,
+      "holdout_presence": 130,
+      "training_blocks": 48,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 394,
+          "test_presence": 141,
+          "test_background": 266,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6674132138857783,
+              "average_precision": 0.4390800687500623
+            },
+            "forest": {
+              "auc": 0.6655601770383406,
+              "average_precision": 0.49480972272692825
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 409,
+          "test_presence": 126,
+          "test_background": 281,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7803197198214992,
+              "average_precision": 0.6739343222943429
+            },
+            "forest": {
+              "auc": 0.6506665536914646,
+              "average_precision": 0.4227702839049692
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 439,
+          "test_presence": 96,
+          "test_background": 309,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6361245954692556,
+              "average_precision": 0.33269267660992013
+            },
+            "forest": {
+              "auc": 0.5755966828478964,
+              "average_precision": 0.26725086065516984
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 460,
+          "test_presence": 75,
+          "test_background": 339,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.47319567354965586,
+              "average_precision": 0.17201209083159685
+            },
+            "forest": {
+              "auc": 0.4385840707964602,
+              "average_precision": 0.17675271687429545
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 438,
+          "test_presence": 97,
+          "test_background": 308,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.5496719775070291,
+              "average_precision": 0.28369457305543266
+            },
+            "forest": {
+              "auc": 0.6697014325880306,
+              "average_precision": 0.36620522003234235
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.6000217833924385,
+      "cv_gate_passed": false,
+      "cv_gate_reason": "Spatial CV gate failed: mean AUC < 0.70 or some fold < 0.50.",
+      "comparison": {
+        "spatial": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 394,
+              "test_presence": 141,
+              "test_background": 266,
+              "status": "ok",
+              "forest_auc": 0.6655601770383406,
+              "distance_null_auc": 0.7189383032048206
+            },
+            {
+              "fold": 2,
+              "train_presence": 409,
+              "test_presence": 126,
+              "test_background": 281,
+              "status": "ok",
+              "forest_auc": 0.6506665536914646,
+              "distance_null_auc": 0.7608597412867876
+            },
+            {
+              "fold": 3,
+              "train_presence": 439,
+              "test_presence": 96,
+              "test_background": 309,
+              "status": "ok",
+              "forest_auc": 0.5755966828478964,
+              "distance_null_auc": 0.6798476267529665
+            },
+            {
+              "fold": 4,
+              "train_presence": 460,
+              "test_presence": 75,
+              "test_background": 339,
+              "status": "ok",
+              "forest_auc": 0.4385840707964602,
+              "distance_null_auc": 0.5861553588987216
+            },
+            {
+              "fold": 5,
+              "train_presence": 438,
+              "test_presence": 97,
+              "test_background": 308,
+              "status": "ok",
+              "forest_auc": 0.6697014325880306,
+              "distance_null_auc": 0.7194570893024501
+            }
+          ],
+          "mean_forest_auc": 0.6000217833924385,
+          "mean_distance_null_auc": 0.6930516238891493
+        },
+        "random": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 428,
+              "test_presence": 107,
+              "test_background": 301,
+              "status": "ok",
+              "forest_auc": 0.7715713975222779,
+              "distance_null_auc": 0.8058807091626043
+            },
+            {
+              "fold": 2,
+              "train_presence": 428,
+              "test_presence": 107,
+              "test_background": 301,
+              "status": "ok",
+              "forest_auc": 0.7972956189648213,
+              "distance_null_auc": 0.8197907287235694
+            },
+            {
+              "fold": 3,
+              "train_presence": 428,
+              "test_presence": 107,
+              "test_background": 301,
+              "status": "ok",
+              "forest_auc": 0.7286304219579594,
+              "distance_null_auc": 0.7877635296674635
+            },
+            {
+              "fold": 4,
+              "train_presence": 428,
+              "test_presence": 107,
+              "test_background": 300,
+              "status": "ok",
+              "forest_auc": 0.7408411214953271,
+              "distance_null_auc": 0.847772585669782
+            },
+            {
+              "fold": 5,
+              "train_presence": 428,
+              "test_presence": 107,
+              "test_background": 300,
+              "status": "ok",
+              "forest_auc": 0.7210280373831774,
+              "distance_null_auc": 0.7823364485981309
+            }
+          ],
+          "mean_forest_auc": 0.7518733194647127,
+          "mean_distance_null_auc": 0.8087088003643099
+        }
+      },
+      "fetch": {
+        "total_api_at_query": 7058,
+        "downloaded": 5000,
+        "truncated_at_limit": true,
+        "queried_utc": "2026-12-10T03:13:13.009852+00:00",
+        "query_geometry": "POLYGON((103 17,123 17,123 30,103 30,103 17))",
+        "query_years": "1980,2024"
+      }
+    },
+    {
+      "species": "Dendrocitta formosae",
+      "input_sha256": "c3db175bb18c3e9280e03ad96c2be338156365b151fa8748066715a16aa13cf0",
+      "cleaning_counts": {
+        "input": 2829,
+        "unknown_establishment_retained": 2828,
+        "retained_grid_cells": 357,
+        "unknown_uncertainty_retained": 2726,
+        "duplicate_cell": 2469,
+        "poor_uncertainty": 3
+      },
+      "presence_cells": 357,
+      "background_cells": 2000,
+      "training_presence": 304,
+      "holdout_presence": 53,
+      "training_blocks": 48,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 228,
+          "test_presence": 76,
+          "test_background": 282,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.5528182157521464,
+              "average_precision": 0.25156351256029197
+            },
+            "forest": {
+              "auc": 0.6336552818215752,
+              "average_precision": 0.2819824764820388
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 205,
+          "test_presence": 99,
+          "test_background": 258,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.5751703077284472,
+              "average_precision": 0.3181164361063936
+            },
+            "forest": {
+              "auc": 0.6840498003288701,
+              "average_precision": 0.4645902871877351
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 263,
+          "test_presence": 41,
+          "test_background": 315,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7033681765389083,
+              "average_precision": 0.19521152193296304
+            },
+            "forest": {
+              "auc": 0.7324816105303911,
+              "average_precision": 0.23591964195308698
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 274,
+          "test_presence": 30,
+          "test_background": 328,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.5341463414634146,
+              "average_precision": 0.09903489346625474
+            },
+            "forest": {
+              "auc": 0.6338922764227641,
+              "average_precision": 0.16448648560666593
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 246,
+          "test_presence": 58,
+          "test_background": 298,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7171950937283036,
+              "average_precision": 0.4162928792724452
+            },
+            "forest": {
+              "auc": 0.6341124739643601,
+              "average_precision": 0.27484820544140376
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.6636382886135921,
+      "cv_gate_passed": false,
+      "cv_gate_reason": "Spatial CV gate failed: mean AUC < 0.70 or some fold < 0.50.",
+      "comparison": {
+        "spatial": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 228,
+              "test_presence": 76,
+              "test_background": 282,
+              "status": "ok",
+              "forest_auc": 0.6336552818215752,
+              "distance_null_auc": 0.6968085106382979
+            },
+            {
+              "fold": 2,
+              "train_presence": 205,
+              "test_presence": 99,
+              "test_background": 258,
+              "status": "ok",
+              "forest_auc": 0.6840498003288701,
+              "distance_null_auc": 0.6100344530577089
+            },
+            {
+              "fold": 3,
+              "train_presence": 263,
+              "test_presence": 41,
+              "test_background": 315,
+              "status": "ok",
+              "forest_auc": 0.7324816105303911,
+              "distance_null_auc": 0.7852109949670925
+            },
+            {
+              "fold": 4,
+              "train_presence": 274,
+              "test_presence": 30,
+              "test_background": 328,
+              "status": "ok",
+              "forest_auc": 0.6338922764227641,
+              "distance_null_auc": 0.7213922764227643
+            },
+            {
+              "fold": 5,
+              "train_presence": 246,
+              "test_presence": 58,
+              "test_background": 298,
+              "status": "ok",
+              "forest_auc": 0.6341124739643601,
+              "distance_null_auc": 0.7517357093265448
+            }
+          ],
+          "mean_forest_auc": 0.6636382886135921,
+          "mean_distance_null_auc": 0.7130363888824817
+        },
+        "random": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 243,
+              "test_presence": 61,
+              "test_background": 296,
+              "status": "ok",
+              "forest_auc": 0.8066016836508639,
+              "distance_null_auc": 0.8552835622507753
+            },
+            {
+              "fold": 2,
+              "train_presence": 243,
+              "test_presence": 61,
+              "test_background": 296,
+              "status": "ok",
+              "forest_auc": 0.7218653079308818,
+              "distance_null_auc": 0.7723471422241914
+            },
+            {
+              "fold": 3,
+              "train_presence": 243,
+              "test_presence": 61,
+              "test_background": 296,
+              "status": "ok",
+              "forest_auc": 0.7031180770934871,
+              "distance_null_auc": 0.812887682764732
+            },
+            {
+              "fold": 4,
+              "train_presence": 243,
+              "test_presence": 61,
+              "test_background": 296,
+              "status": "ok",
+              "forest_auc": 0.8001772264067346,
+              "distance_null_auc": 0.8444284448382808
+            },
+            {
+              "fold": 5,
+              "train_presence": 244,
+              "test_presence": 60,
+              "test_background": 297,
+              "status": "ok",
+              "forest_auc": 0.7994668911335578,
+              "distance_null_auc": 0.8163860830527497
+            }
+          ],
+          "mean_forest_auc": 0.766245837243105,
+          "mean_distance_null_auc": 0.820266583026146
+        }
+      },
+      "fetch": {
+        "total_api_at_query": 2829,
+        "downloaded": 2829,
+        "truncated_at_limit": false,
+        "queried_utc": "2026-12-10T03:13:23.264628+00:00",
+        "query_geometry": "POLYGON((103 17,123 17,123 30,103 30,103 17))",
+        "query_years": "1980,2024"
+      }
+    },
+    {
+      "species": "Parus minor",
+      "input_sha256": "afb2f32975deeb4db2bdfed20419fe4c3863b8b6875dc6f250514ecf4974077f",
+      "cleaning_counts": {
+        "input": 71,
+        "unknown_establishment_retained": 71,
+        "unknown_uncertainty_retained": 38,
+        "retained_grid_cells": 27,
+        "duplicate_cell": 43,
+        "poor_uncertainty": 1
+      },
+      "presence_cells": 27,
+      "background_cells": 2000,
+      "training_presence": 14,
+      "holdout_presence": 13,
+      "training_blocks": 48,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 10,
+          "test_presence": 4,
+          "test_background": 302,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7127483443708609,
+              "average_precision": 0.028845166809238668
+            },
+            "forest": {
+              "auc": 0.48096026490066224,
+              "average_precision": 0.015947023502948666
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 14,
+          "test_presence": 0,
+          "test_background": 303,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "single_class",
+          "models": {}
+        },
+        {
+          "fold": 3,
+          "train_presence": 10,
+          "test_presence": 4,
+          "test_background": 301,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.8529900332225914,
+              "average_precision": 0.056951653720474504
+            },
+            "forest": {
+              "auc": 0.8322259136212624,
+              "average_precision": 0.16301020408163264
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 12,
+          "test_presence": 2,
+          "test_background": 303,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.41254125412541254,
+              "average_precision": 0.008118341676293158
+            },
+            "forest": {
+              "auc": 0.28712871287128716,
+              "average_precision": 0.006557377049180328
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 10,
+          "test_presence": 4,
+          "test_background": 299,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6948160535117056,
+              "average_precision": 0.054890248640248634
+            },
+            "forest": {
+              "auc": 0.8737458193979933,
+              "average_precision": 0.1717530657748049
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": null,
+      "cv_gate_passed": false,
+      "cv_gate_reason": "At least one fold lacks both classes.",
+      "comparison": {
+        "spatial": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 10,
+              "test_presence": 4,
+              "test_background": 302,
+              "status": "ok",
+              "forest_auc": 0.48096026490066224,
+              "distance_null_auc": 0.5927152317880794
+            },
+            {
+              "fold": 2,
+              "train_presence": 14,
+              "test_presence": 0,
+              "test_background": 303,
+              "status": "single_class",
+              "forest_auc": null,
+              "distance_null_auc": null
+            },
+            {
+              "fold": 3,
+              "train_presence": 10,
+              "test_presence": 4,
+              "test_background": 301,
+              "status": "ok",
+              "forest_auc": 0.8322259136212624,
+              "distance_null_auc": 0.4958471760797342
+            },
+            {
+              "fold": 4,
+              "train_presence": 12,
+              "test_presence": 2,
+              "test_background": 303,
+              "status": "ok",
+              "forest_auc": 0.28712871287128716,
+              "distance_null_auc": 0.4752475247524752
+            },
+            {
+              "fold": 5,
+              "train_presence": 10,
+              "test_presence": 4,
+              "test_background": 299,
+              "status": "ok",
+              "forest_auc": 0.8737458193979933,
+              "distance_null_auc": 0.7123745819397993
+            }
+          ],
+          "mean_forest_auc": null,
+          "mean_distance_null_auc": null
+        },
+        "random": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 11,
+              "test_presence": 3,
+              "test_background": 302,
+              "status": "ok",
+              "forest_auc": 0.46799116997792495,
+              "distance_null_auc": 0.5894039735099339
+            },
+            {
+              "fold": 2,
+              "train_presence": 11,
+              "test_presence": 3,
+              "test_background": 302,
+              "status": "ok",
+              "forest_auc": 0.4470198675496689,
+              "distance_null_auc": 0.4271523178807947
+            },
+            {
+              "fold": 3,
+              "train_presence": 11,
+              "test_presence": 3,
+              "test_background": 301,
+              "status": "ok",
+              "forest_auc": 0.5426356589147286,
+              "distance_null_auc": 0.4008859357696567
+            },
+            {
+              "fold": 4,
+              "train_presence": 11,
+              "test_presence": 3,
+              "test_background": 301,
+              "status": "ok",
+              "forest_auc": 0.7862679955703211,
+              "distance_null_auc": 0.7729789590254708
+            },
+            {
+              "fold": 5,
+              "train_presence": 12,
+              "test_presence": 2,
+              "test_background": 302,
+              "status": "ok",
+              "forest_auc": 0.9155629139072847,
+              "distance_null_auc": 0.8857615894039734
+            }
+          ],
+          "mean_forest_auc": 0.6318955211839856,
+          "mean_distance_null_auc": 0.6152365551179659
+        }
+      },
+      "fetch": {
+        "total_api_at_query": 71,
+        "downloaded": 71,
+        "truncated_at_limit": false,
+        "queried_utc": "2026-12-10T03:13:24.758065+00:00",
+        "query_geometry": "POLYGON((103 17,123 17,123 30,103 30,103 17))",
+        "query_years": "1980,2024"
+      }
+    },
+    {
+      "species": "Zosterops simplex",
+      "input_sha256": "71efbdf1cf201786725a3a6b3db71089231d89b7ec74a79f4aa7563c6cc1028d",
+      "cleaning_counts": {
+        "input": 5000,
+        "unknown_establishment_retained": 5000,
+        "retained_grid_cells": 563,
+        "unknown_uncertainty_retained": 4846,
+        "poor_uncertainty": 27,
+        "duplicate_cell": 4410
+      },
+      "presence_cells": 563,
+      "background_cells": 2000,
+      "training_presence": 443,
+      "holdout_presence": 120,
+      "training_blocks": 48,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 315,
+          "test_presence": 128,
+          "test_background": 261,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6158405172413793,
+              "average_precision": 0.49396657836242464
+            },
+            "forest": {
+              "auc": 0.663987667624521,
+              "average_precision": 0.4350351944410068
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 341,
+          "test_presence": 102,
+          "test_background": 288,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.5895288671023966,
+              "average_precision": 0.295530259387841
+            },
+            "forest": {
+              "auc": 0.6294594226579521,
+              "average_precision": 0.4194636107654474
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 369,
+          "test_presence": 74,
+          "test_background": 315,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.599013299013299,
+              "average_precision": 0.26837238244228445
+            },
+            "forest": {
+              "auc": 0.5848133848133849,
+              "average_precision": 0.22716479000621934
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 378,
+          "test_presence": 65,
+          "test_background": 325,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.5560710059171599,
+              "average_precision": 0.19526093546350384
+            },
+            "forest": {
+              "auc": 0.6889704142011834,
+              "average_precision": 0.3589838393282803
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 369,
+          "test_presence": 74,
+          "test_background": 313,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.5008203091270184,
+              "average_precision": 0.20510774491260456
+            },
+            "forest": {
+              "auc": 0.6131163111993783,
+              "average_precision": 0.24217911661345393
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.6360694400992839,
+      "cv_gate_passed": false,
+      "cv_gate_reason": "Spatial CV gate failed: mean AUC < 0.70 or some fold < 0.50.",
+      "comparison": {
+        "spatial": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 315,
+              "test_presence": 128,
+              "test_background": 261,
+              "status": "ok",
+              "forest_auc": 0.663987667624521,
+              "distance_null_auc": 0.6138050766283525
+            },
+            {
+              "fold": 2,
+              "train_presence": 341,
+              "test_presence": 102,
+              "test_background": 288,
+              "status": "ok",
+              "forest_auc": 0.6294594226579521,
+              "distance_null_auc": 0.7160437091503268
+            },
+            {
+              "fold": 3,
+              "train_presence": 369,
+              "test_presence": 74,
+              "test_background": 315,
+              "status": "ok",
+              "forest_auc": 0.5848133848133849,
+              "distance_null_auc": 0.6986271986271986
+            },
+            {
+              "fold": 4,
+              "train_presence": 378,
+              "test_presence": 65,
+              "test_background": 325,
+              "status": "ok",
+              "forest_auc": 0.6889704142011834,
+              "distance_null_auc": 0.8334674556213019
+            },
+            {
+              "fold": 5,
+              "train_presence": 369,
+              "test_presence": 74,
+              "test_background": 313,
+              "status": "ok",
+              "forest_auc": 0.6131163111993783,
+              "distance_null_auc": 0.7124600638977635
+            }
+          ],
+          "mean_forest_auc": 0.6360694400992839,
+          "mean_distance_null_auc": 0.7148807007849887
+        },
+        "random": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 354,
+              "test_presence": 89,
+              "test_background": 300,
+              "status": "ok",
+              "forest_auc": 0.7726591760299627,
+              "distance_null_auc": 0.8040074906367041
+            },
+            {
+              "fold": 2,
+              "train_presence": 354,
+              "test_presence": 89,
+              "test_background": 300,
+              "status": "ok",
+              "forest_auc": 0.7112734082397004,
+              "distance_null_auc": 0.790187265917603
+            },
+            {
+              "fold": 3,
+              "train_presence": 354,
+              "test_presence": 89,
+              "test_background": 300,
+              "status": "ok",
+              "forest_auc": 0.7551685393258427,
+              "distance_null_auc": 0.8381086142322097
+            },
+            {
+              "fold": 4,
+              "train_presence": 355,
+              "test_presence": 88,
+              "test_background": 301,
+              "status": "ok",
+              "forest_auc": 0.7331999395952885,
+              "distance_null_auc": 0.8370582905466627
+            },
+            {
+              "fold": 5,
+              "train_presence": 355,
+              "test_presence": 88,
+              "test_background": 301,
+              "status": "ok",
+              "forest_auc": 0.7311612805798853,
+              "distance_null_auc": 0.819276653578979
+            }
+          ],
+          "mean_forest_auc": 0.740692468754136,
+          "mean_distance_null_auc": 0.8177276629824316
+        }
+      },
+      "fetch": {
+        "total_api_at_query": 13311,
+        "downloaded": 5000,
+        "truncated_at_limit": true,
+        "queried_utc": "2026-12-10T03:14:11.987390+00:00",
+        "query_geometry": "POLYGON((103 17,123 17,123 30,103 30,103 17))",
+        "query_years": "1980,2024"
+      }
+    },
+    {
+      "species": "Egretta garzetta",
+      "input_sha256": "a520730ca774df9c3712a3290cc2c702ec6f4eef9a9fd74edbe01fc8fccb8dce",
+      "cleaning_counts": {
+        "input": 5000,
+        "unknown_establishment_retained": 5000,
+        "retained_grid_cells": 688,
+        "duplicate_cell": 4295,
+        "unknown_uncertainty_retained": 4795,
+        "poor_uncertainty": 17
+      },
+      "presence_cells": 686,
+      "background_cells": 2000,
+      "training_presence": 537,
+      "holdout_presence": 149,
+      "training_blocks": 47,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 430,
+          "test_presence": 107,
+          "test_background": 307,
+          "train_blocks": 37,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.658711071874334,
+              "average_precision": 0.34300784937198575
+            },
+            "forest": {
+              "auc": 0.7230965935036073,
+              "average_precision": 0.41737065656512917
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 430,
+          "test_presence": 107,
+          "test_background": 306,
+          "train_blocks": 38,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6234805448659215,
+              "average_precision": 0.34515175754689725
+            },
+            "forest": {
+              "auc": 0.6385071162421355,
+              "average_precision": 0.365772260925601
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 399,
+          "test_presence": 138,
+          "test_background": 275,
+          "train_blocks": 38,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.736943346508564,
+              "average_precision": 0.5820495285869693
+            },
+            "forest": {
+              "auc": 0.6985770750988143,
+              "average_precision": 0.4641229521294751
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 426,
+          "test_presence": 111,
+          "test_background": 304,
+          "train_blocks": 37,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6497451398767188,
+              "average_precision": 0.393465517129681
+            },
+            "forest": {
+              "auc": 0.6019144144144144,
+              "average_precision": 0.35524868147503175
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 463,
+          "test_presence": 74,
+          "test_background": 342,
+          "train_blocks": 38,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6336336336336337,
+              "average_precision": 0.2340385758470103
+            },
+            "forest": {
+              "auc": 0.6101035245772087,
+              "average_precision": 0.23285720160218332
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.6544397447672361,
+      "cv_gate_passed": false,
+      "cv_gate_reason": "Spatial CV gate failed: mean AUC < 0.70 or some fold < 0.50.",
+      "comparison": {
+        "spatial": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 430,
+              "test_presence": 107,
+              "test_background": 307,
+              "status": "ok",
+              "forest_auc": 0.7230965935036073,
+              "distance_null_auc": 0.7981673719139091
+            },
+            {
+              "fold": 2,
+              "train_presence": 430,
+              "test_presence": 107,
+              "test_background": 306,
+              "status": "ok",
+              "forest_auc": 0.6385071162421355,
+              "distance_null_auc": 0.6964754749251725
+            },
+            {
+              "fold": 3,
+              "train_presence": 399,
+              "test_presence": 138,
+              "test_background": 275,
+              "status": "ok",
+              "forest_auc": 0.6985770750988143,
+              "distance_null_auc": 0.7588274044795784
+            },
+            {
+              "fold": 4,
+              "train_presence": 426,
+              "test_presence": 111,
+              "test_background": 304,
+              "status": "ok",
+              "forest_auc": 0.6019144144144144,
+              "distance_null_auc": 0.6161984352773826
+            },
+            {
+              "fold": 5,
+              "train_presence": 463,
+              "test_presence": 74,
+              "test_background": 342,
+              "status": "ok",
+              "forest_auc": 0.6101035245772087,
+              "distance_null_auc": 0.6970128022759602
+            }
+          ],
+          "mean_forest_auc": 0.6544397447672361,
+          "mean_distance_null_auc": 0.7133362977744007
+        },
+        "random": {
+          "folds": [
+            {
+              "fold": 1,
+              "train_presence": 429,
+              "test_presence": 108,
+              "test_background": 307,
+              "status": "ok",
+              "forest_auc": 0.8152069007117867,
+              "distance_null_auc": 0.8354144046326457
+            },
+            {
+              "fold": 2,
+              "train_presence": 429,
+              "test_presence": 108,
+              "test_background": 306,
+              "status": "ok",
+              "forest_auc": 0.7449467441297507,
+              "distance_null_auc": 0.8227124183006537
+            },
+            {
+              "fold": 3,
+              "train_presence": 430,
+              "test_presence": 107,
+              "test_background": 307,
+              "status": "ok",
+              "forest_auc": 0.7751225303662213,
+              "distance_null_auc": 0.8614569697707691
+            },
+            {
+              "fold": 4,
+              "train_presence": 430,
+              "test_presence": 107,
+              "test_background": 307,
+              "status": "ok",
+              "forest_auc": 0.7416968553076199,
+              "distance_null_auc": 0.8077262625955128
+            },
+            {
+              "fold": 5,
+              "train_presence": 430,
+              "test_presence": 107,
+              "test_background": 307,
+              "status": "ok",
+              "forest_auc": 0.8032969040153429,
+              "distance_null_auc": 0.8633139517184694
+            }
+          ],
+          "mean_forest_auc": 0.7760539869061444,
+          "mean_distance_null_auc": 0.8381248014036101
+        }
+      },
+      "fetch": {
+        "total_api_at_query": 16626,
+        "downloaded": 5000,
+        "truncated_at_limit": true,
+        "queried_utc": "2026-12-10T03:13:58.446311+00:00",
+        "query_geometry": "POLYGON((103 17,123 17,123 30,103 30,103 17))",
+        "query_years": "1980,2024"
+      }
+    }
+  ],
+  "selected": "Orthotomus sutorius",
+  "selection": "highest passing mean spatial CV AUC; otherwise highest evaluable mean for descriptive analysis",
+  "holdout": {
+    "presence": 137,
+    "background": 460,
+    "blocks": 13,
+    "forest_auc": 0.8687321485242779,
+    "distance_null_auc": 0.8415820374484291,
+    "passed": true
+  },
+  "both_gates_passed": true,
+  "caveats": [
+    "two prior species-selection rounds and same-region holdout viewed",
+    "GBIF API cap and order bias",
+    "unbuffered blocks, same-source holdout, not independent survey",
+    "distance null not correction or calibrated AUC",
+    "random and spatial CV target different prediction tasks",
+    "no inference of migration or probability of occurrence"
+  ],
+  "climate_hashes": {
+    "BIO1": "f61633ffac9d44ed220442b3f7171a06f931726668bfbe9d07d53700b257d8cf",
+    "BIO6": "7cc728620cba21564bbed19d5fe6268a0ef0bd2578b757a3acf45ef65b8b4007",
+    "BIO12": "1e823e951ace0186c6eadd7368b4d0385c8f51cc952282c0f2d640bf7790fea5",
+    "BIO14": "a759ceb007d02574128148af7f47ab578b18a07e2f5624725d7f222c3c457812",
+    "future": "24d85e4cb8465a7412e300c2cb4e28de6f8d535d0d3b49273afe2ecdcf5f968e"
+  }
+}
