@@ -1,0 +1,537 @@
+{
+  "protocol": "docs/候选物种与预先方案.md",
+  "candidate_order": [
+    "Schima superba",
+    "Lithocarpus glaber",
+    "Castanopsis eyrei",
+    "Quercus glauca"
+  ],
+  "features": [
+    "BIO1",
+    "BIO6",
+    "BIO12",
+    "BIO14"
+  ],
+  "training_climate": "WorldClim 2.1 1970–2000",
+  "future": "BCC-CSM2-MR SSP245 2041–2060",
+  "seed": 2026,
+  "sampling": "GBIF CN search API; 1980–2024 records; 2000 uniform backgrounds; 2-degree blocks",
+  "holdout_assignment": "sha256(holdout-v1:block_id) first 8 bytes big endian modulo 5 equals 0",
+  "candidates": [
+    {
+      "species": "Schima superba",
+      "input_sha256": "e8f3ba732b94d2693e88ef3501d72f4ca250d69752c6ee3887ec564455f63fa7",
+      "cleaning_counts": {
+        "input": 1264,
+        "outside_year": 955,
+        "outside_bounds": 113,
+        "unknown_establishment_retained": 164,
+        "retained_grid_cells": 80,
+        "unknown_uncertainty_retained": 109,
+        "poor_uncertainty": 5,
+        "duplicate_cell": 79,
+        "missing_coordinate_or_year": 32
+      },
+      "presence_cells": 80,
+      "background_cells": 2000,
+      "training_presence": 59,
+      "holdout_presence": 21,
+      "training_blocks": 48,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 44,
+          "test_presence": 15,
+          "test_background": 301,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.8181616832779623,
+              "average_precision": 0.12934322664859255
+            },
+            "forest": {
+              "auc": 0.7758582502768548,
+              "average_precision": 0.224902247088011
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 47,
+          "test_presence": 12,
+          "test_background": 305,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6773224043715846,
+              "average_precision": 0.06182939019978969
+            },
+            "forest": {
+              "auc": 0.6647540983606557,
+              "average_precision": 0.10676684473067835
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 51,
+          "test_presence": 8,
+          "test_background": 308,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7873376623376624,
+              "average_precision": 0.07657483944559207
+            },
+            "forest": {
+              "auc": 0.7589285714285714,
+              "average_precision": 0.18796067735125974
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 43,
+          "test_presence": 16,
+          "test_background": 304,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6644736842105263,
+              "average_precision": 0.15193460295570493
+            },
+            "forest": {
+              "auc": 0.6422697368421053,
+              "average_precision": 0.10625992215957901
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 51,
+          "test_presence": 8,
+          "test_background": 306,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.5428921568627451,
+              "average_precision": 0.04044416091456568
+            },
+            "forest": {
+              "auc": 0.5214460784313726,
+              "average_precision": 0.1497487023468575
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.672651347067912,
+      "cv_gate_passed": false,
+      "cv_gate_reason": "Spatial CV gate failed: mean AUC < 0.70 or some fold < 0.50."
+    },
+    {
+      "species": "Lithocarpus glaber",
+      "input_sha256": "c4178ff41a50e8a739af476f8faf2fb4420df02877d8819c866a058083668401",
+      "cleaning_counts": {
+        "input": 1388,
+        "outside_year": 1008,
+        "outside_bounds": 224,
+        "unknown_establishment_retained": 107,
+        "poor_uncertainty": 3,
+        "unknown_uncertainty_retained": 97,
+        "retained_grid_cells": 54,
+        "duplicate_cell": 50,
+        "missing_coordinate_or_year": 49
+      },
+      "presence_cells": 54,
+      "background_cells": 2000,
+      "training_presence": 40,
+      "holdout_presence": 14,
+      "training_blocks": 49,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 35,
+          "test_presence": 5,
+          "test_background": 306,
+          "train_blocks": 39,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7633986928104575,
+              "average_precision": 0.06958254093756833
+            },
+            "forest": {
+              "auc": 0.6686274509803922,
+              "average_precision": 0.031115968072869434
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 28,
+          "test_presence": 12,
+          "test_background": 300,
+          "train_blocks": 39,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6866666666666666,
+              "average_precision": 0.08635456543846616
+            },
+            "forest": {
+              "auc": 0.6336111111111111,
+              "average_precision": 0.06712461246791943
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 31,
+          "test_presence": 9,
+          "test_background": 303,
+          "train_blocks": 39,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7568756875687569,
+              "average_precision": 0.07073045335155555
+            },
+            "forest": {
+              "auc": 0.7488082141547487,
+              "average_precision": 0.08603766057600559
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 34,
+          "test_presence": 6,
+          "test_background": 304,
+          "train_blocks": 39,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7828947368421053,
+              "average_precision": 0.057825078867735066
+            },
+            "forest": {
+              "auc": 0.7324561403508772,
+              "average_precision": 0.08396753395775305
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 32,
+          "test_presence": 8,
+          "test_background": 305,
+          "train_blocks": 40,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.8823770491803278,
+              "average_precision": 0.1714618252050177
+            },
+            "forest": {
+              "auc": 0.7862704918032786,
+              "average_precision": 0.16764563540363359
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.7139546816800816,
+      "cv_gate_passed": true,
+      "cv_gate_reason": "Exploratory CV gate passed; independent field validation still required."
+    },
+    {
+      "species": "Castanopsis eyrei",
+      "input_sha256": "2039f238339c0acb4d6d163449d91c1cb31f94b6ec2858239d7110c9b23d9f0d",
+      "cleaning_counts": {
+        "input": 2218,
+        "outside_bounds": 135,
+        "outside_year": 1864,
+        "unknown_establishment_retained": 122,
+        "unknown_uncertainty_retained": 120,
+        "retained_grid_cells": 59,
+        "duplicate_cell": 62,
+        "poor_uncertainty": 1,
+        "missing_coordinate_or_year": 97
+      },
+      "presence_cells": 59,
+      "background_cells": 2000,
+      "training_presence": 47,
+      "holdout_presence": 12,
+      "training_blocks": 48,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 39,
+          "test_presence": 8,
+          "test_background": 304,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7101151315789473,
+              "average_precision": 0.050892600120593205
+            },
+            "forest": {
+              "auc": 0.7569901315789473,
+              "average_precision": 0.14472520768941435
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 32,
+          "test_presence": 15,
+          "test_background": 297,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6846240179573513,
+              "average_precision": 0.07576729957241922
+            },
+            "forest": {
+              "auc": 0.6182940516273849,
+              "average_precision": 0.08644084328903576
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 39,
+          "test_presence": 8,
+          "test_background": 311,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7206591639871383,
+              "average_precision": 0.06727615406386056
+            },
+            "forest": {
+              "auc": 0.55024115755627,
+              "average_precision": 0.07311132585847033
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 34,
+          "test_presence": 13,
+          "test_background": 297,
+          "train_blocks": 39,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.5511525511525511,
+              "average_precision": 0.04897537119474525
+            },
+            "forest": {
+              "auc": 0.6582491582491583,
+              "average_precision": 0.11122194502242531
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 44,
+          "test_presence": 3,
+          "test_background": 308,
+          "train_blocks": 38,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6839826839826839,
+              "average_precision": 0.049923534483132095
+            },
+            "forest": {
+              "auc": 0.7088744588744588,
+              "average_precision": 0.09696543408360128
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.6585297915772439,
+      "cv_gate_passed": false,
+      "cv_gate_reason": "At least one fold has fewer than five presence cells."
+    },
+    {
+      "species": "Quercus glauca",
+      "input_sha256": "38f5870f9ad1be6363f712fd330ff47b64da81895086a4120eeb2eb6c3e4d4ca",
+      "cleaning_counts": {
+        "input": 3915,
+        "outside_bounds": 1273,
+        "outside_year": 1794,
+        "unknown_establishment_retained": 710,
+        "unknown_uncertainty_retained": 685,
+        "retained_grid_cells": 95,
+        "duplicate_cell": 613,
+        "poor_uncertainty": 2,
+        "missing_coordinate_or_year": 138
+      },
+      "presence_cells": 94,
+      "background_cells": 2000,
+      "training_presence": 68,
+      "holdout_presence": 26,
+      "training_blocks": 47,
+      "holdout_blocks": 13,
+      "cv_folds": [
+        {
+          "fold": 1,
+          "train_presence": 50,
+          "test_presence": 18,
+          "test_background": 296,
+          "train_blocks": 38,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.672484984984985,
+              "average_precision": 0.10670871436133199
+            },
+            "forest": {
+              "auc": 0.6328828828828829,
+              "average_precision": 0.12323124355656995
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_presence": 53,
+          "test_presence": 15,
+          "test_background": 300,
+          "train_blocks": 37,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6528888888888889,
+              "average_precision": 0.07410254794496005
+            },
+            "forest": {
+              "auc": 0.5556666666666666,
+              "average_precision": 0.08601251304632136
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_presence": 47,
+          "test_presence": 21,
+          "test_background": 293,
+          "train_blocks": 37,
+          "test_blocks": 10,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.6274987810823988,
+              "average_precision": 0.13207922231355296
+            },
+            "forest": {
+              "auc": 0.5903624248334146,
+              "average_precision": 0.11734964833547108
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_presence": 60,
+          "test_presence": 8,
+          "test_background": 311,
+          "train_blocks": 38,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7580385852090032,
+              "average_precision": 0.12490047727328069
+            },
+            "forest": {
+              "auc": 0.7504019292604501,
+              "average_precision": 0.06841202164731577
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_presence": 62,
+          "test_presence": 6,
+          "test_background": 307,
+          "train_blocks": 38,
+          "test_blocks": 9,
+          "status": "ok",
+          "models": {
+            "logistic": {
+              "auc": 0.7095548317046688,
+              "average_precision": 0.05808615742254186
+            },
+            "forest": {
+              "auc": 0.759500542888165,
+              "average_precision": 0.10065477588733404
+            }
+          }
+        }
+      ],
+      "cv_mean_auc": 0.6577628893063159,
+      "cv_gate_passed": false,
+      "cv_gate_reason": "Spatial CV gate failed: mean AUC < 0.70 or some fold < 0.50."
+    }
+  ],
+  "selected": "Lithocarpus glaber",
+  "selection": "Best passing mean CV AUC; if none, best mean strictly for failure analysis",
+  "holdout": {
+    "presence": 14,
+    "background": 482,
+    "blocks": 13,
+    "auc": 0.6440426793123888,
+    "average_precision": 0.13019595336958753,
+    "passed": false,
+    "note": "Reserved blocks, not independent site or temporal validation; no spatial buffer."
+  },
+  "both_gates_passed": false,
+  "final_model": "RF refit on all samples after all evaluation, only for exploratory maps",
+  "future_outside_range_fraction": 0.022746002966869953,
+  "climate_hashes": {
+    "BIO1": "f61633ffac9d44ed220442b3f7171a06f931726668bfbe9d07d53700b257d8cf",
+    "BIO6": "7cc728620cba21564bbed19d5fe6268a0ef0bd2578b757a3acf45ef65b8b4007",
+    "BIO12": "1e823e951ace0186c6eadd7368b4d0385c8f51cc952282c0f2d640bf7790fea5",
+    "BIO14": "a759ceb007d02574128148af7f47ab578b18a07e2f5624725d7f222c3c457812",
+    "future": "24d85e4cb8465a7412e300c2cb4e28de6f8d535d0d3b49273afe2ecdcf5f968e"
+  },
+  "limitations": [
+    "prior Schima baseline unblinded",
+    "candidate selection based on API counts and literature",
+    "multiple species explored; selection bias",
+    "holdout spatial blocks unbuffered and same data source",
+    "unknown wild/cultivated status and sampling effort",
+    "GBIF search API has no bulk DOI",
+    "single climate scenario and no independent field verification",
+    "univariate range flag is not MESS"
+  ]
+}

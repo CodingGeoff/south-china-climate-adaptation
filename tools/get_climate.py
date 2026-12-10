@@ -6,7 +6,7 @@ import requests
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://geodata.ucdavis.edu/climate/worldclim/2_1/'
-ITEMS=[('base/wc2.1_10m_bio.zip','current',['wc2.1_10m_bio_1.tif','wc2.1_10m_bio_12.tif']),('fut/10m/wc2.1_10m_bioc_BCC-CSM2-MR_ssp245_2041-2060.zip','future',['wc2.1_10m_bioc_BCC-CSM2-MR_ssp245_2041-2060.tif'])]
+ITEMS=[('base/wc2.1_10m_bio.zip','current',['wc2.1_10m_bio_1.tif','wc2.1_10m_bio_6.tif','wc2.1_10m_bio_12.tif','wc2.1_10m_bio_14.tif']),('fut/10m/wc2.1_10m_bioc_BCC-CSM2-MR_ssp245_2041-2060.zip','future',['wc2.1_10m_bioc_BCC-CSM2-MR_ssp245_2041-2060.tif'])]
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--accept-worldclim-terms',action='store_true',help='Confirm you have read the source terms');a=p.parse_args()
