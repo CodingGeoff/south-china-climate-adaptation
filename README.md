@@ -72,7 +72,7 @@ python3 -m venv .venv
 .venv/bin/python -m southclimate.report --regional outputs/regional/regional_results.json --temporal outputs/temporal/temporal_results.json
 ```
 
-Windows PowerShell 中使用 `py -3 -m venv .venv` 创建虚拟环境，并将以上 `.venv/bin/python` 替换为 `.\.venv\Scripts\python.exe`。报告位于 `outputs/regional/report.html`；记录与气候数据位于 `data/`，不纳入版本跟踪。为对照仓库提供的汇总直接生成报告，可以只运行 `python -m southclimate.report`。GBIF 搜索数据会变化，重新查询不保证得到相同结果；输入哈希仅能核验合法保存的原始快照。
+Windows PowerShell 中使用 `py -3 -m venv .venv` 创建虚拟环境，并将以上 `.venv/bin/python` 替换为 `.\.venv\Scripts\python.exe`。报告位于 `outputs/regional/report.html`；记录与气候数据位于 `data/`，不纳入版本跟踪。为对照仓库提供的汇总直接生成报告，可以只运行 `python -m southclimate.report`。后续年份脚本固定检验本次选出的长尾缝叶莺；若重新查询导致新一批选中其他物种，报告程序会拒绝合并不同物种的结果。GBIF 搜索数据会变化，重新查询不保证得到相同结果；输入哈希仅能核验合法保存的原始快照。
 
 ## 局限
 

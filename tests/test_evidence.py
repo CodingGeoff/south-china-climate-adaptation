@@ -35,3 +35,12 @@ def test_report_renders_insufficient_temporal_test(tmp_path):
     temporal=tmp_path/'t.json'; temporal.write_text(json.dumps(t),encoding='utf-8')
     out=tmp_path/'report.html';render(reg,temporal,out)
     assert '—' in out.read_text(encoding='utf-8')
+
+
+def test_report_rejects_different_species(tmp_path):
+    import pytest
+    reg=Path('assets/十物种空间评估.json'); t=json.loads(Path('assets/后续年份评估.json').read_text(encoding='utf-8'))
+    t['species']='Another species'
+    temporal=tmp_path/'t.json';temporal.write_text(json.dumps(t),encoding='utf-8')
+    with pytest.raises(ValueError, match='different species'):
+        render(reg,temporal,tmp_path/'report.html')
