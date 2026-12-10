@@ -1,57 +1,46 @@
-# 华南树种气候适宜性与空间外推风险
+# 华南物种气候分布模型的空间可靠性评估
 
-**状态：研究原型；石栎通过训练区探索门槛，但未通过预留空间块门槛。不能据此宣称真实迁移、气候适应或野外预测成功。** 正式赛题、评分细则和预开发规则仍待核实。
+## 摘要
 
-我们使用种子植物出现记录和气候栅格，研究：在已定义的研究范围和抽样方案下，物种出现网格相对于背景网格的排序，在未参与拟合的空间块里是否稳定？未来气候是否超出训练环境范围？背景是抽样位置，不是确认缺失；相对分数不是物种真实出现概率。
+物种分布模型通常根据出现记录与环境变量的关系估计空间分布。观测记录的不均匀分布和空间自相关可能使随机划分的数据集高估模型的泛化能力。本研究以华南及周边地区的鸟类、蕨类和树种为例，使用 GBIF 出现记录与 WorldClim 气候数据，构建逻辑回归和随机森林模型，并以空间分块交叉验证及空间保留集评估模型排序性能。第二轮七种候选中，白鹇（*Lophura nycthemera*）的随机森林训练区五折 AUC 为 0.782、0.732、0.816、0.670 和 0.693，均值为 0.739；空间保留集 AUC 为 0.651。保留集由相同数据源的空间块构成，结果反映本研究抽样框架下出现点相对于背景点的排序能力，不代表独立野外验证结果或物种真实出现概率。
 
-## 重要发现
+## 研究区域和数据
 
-根据预先写好的方案，使用 GBIF 的四种候选：木荷、石栎、甜槠和青冈；每种在同一清洗与模型设定下执行训练区空间五折。为了避免用全部数据选种后直接宣称成功，先按固定哈希保留空间块，只用训练区选物种，最后对入选物种评估保留块。
+研究区域为 103–123°E、17–30°N 的矩形，与华南行政边界和各物种可达区域均不等同。使用中国范围内、具有坐标且未被 GBIF 标记为地理问题的记录；时间范围为 1980–2024 年。每个物种从搜索接口按服务器返回顺序获取至多 5,000 条记录。该方法不是随机抽样，大样本物种的结果受接口截断和返回顺序影响。样本状态、坐标精度及数据发布者许可并不完全一致；代码排除已标记管理、栽培或引入的记录，对状态或精度未知的记录计数后纳入。
 
-| 种子植物 | 原始接口记录数 | 气候有效出现网格 | 训练区森林 AUC 均值 | 训练区探索门 |
-|---|---:|---:|---:|---|
-| 木荷 *Schima superba* | 1,264 | 80 | 0.673 | 未通过 |
-| 石栎 *Lithocarpus glaber* | 1,388 | 54 | **0.714** | **通过** |
-| 甜槠 *Castanopsis eyrei* | 2,218 | 59 | 0.659 | 未通过 |
-| 青冈 *Quercus glauca* | 3,915 | 94 | 0.658 | 未通过 |
+当前环境变量采用 WorldClim 2.1 的年平均温度（BIO1）、最冷月最低温度（BIO6）、年降水量（BIO12）和最干月降水量（BIO14），基准期为 1970–2000 年。未来情景采用 BCC-CSM2-MR、SSP2-4.5、2041–2060 年。出现记录时间与气候基准期不完全一致。原始 GBIF 记录及气候栅格不随代码仓库分发。
 
-训练区原门槛是5折有效、每折至少5个出现网格、森林 AUC 均值≥0.70且各折≥0.50。按预先规则选择石栎后，在预留空间块的 AUC 为 **0.644**（14个出现网格、482个背景网格），低于预设0.70，所以**综合门未通过**。它是候选研究物种，不是已验证的气候适应模型。四物种来源和样本环境不同，不可把上表当作真实生态预测能力排名。
+## 方法
 
-模型使用1980–2024的 GBIF 搜索 API 记录，以及1970–2000的WorldClim气候基准，存在时间不匹配。搜索接口无本批 DOI，数据可能变化；未核实野生状态的记录被保留并计数。研究窗口只是华南周边矩形，不是省界或专家定义的物种可达区域。2°空间块无缓冲、相邻块可跨组；保留块与训练集来自同一数据库，并非独立现场样地。未来只运行一个 GCM、一个 SSP。单变量范围外标记不是 MESS。结果因此只用于探索和程序验证。
+1. 将记录映射到气候像元，同一像元去重；排除明显不符合时间、位置、记录状态和坐标不确定度条件的记录。每个物种至少需要 20 个气候有效出现网格。
+2. 从区域内有效像元随机抽取 2,000 个背景网格，背景不等同于已确认不存在。随机种子为 2026。
+3. 将样本按 2° 经纬度网格分组。对于块标识 `group`，计算 `sha256("holdout-v1:" + group)`，取前 8 字节的无符号大端整数，模 5 等于 0 的块作为空间保留集。其他空间块使用 `GroupKFold` 进行五折交叉验证，分别计算逻辑回归和随机森林的 AUC 与平均精度。
+4. 随机森林使用 200 棵树、每叶最少 5 个样本和全部特征。以训练区五折有效、每折至少 5 个出现网格、平均 AUC ≥ 0.70 且各折 AUC ≥ 0.50 作为探索性筛选规则。从满足规则的候选中选择平均 AUC 最高者；并列时依次按训练出现网格数和学名排序。之后对该物种的空间保留集计算 AUC，与 0.70 的参考阈值比较。
+5. 对筛选物种在全部样本上重新拟合模型，生成当前及未来情景下的相对排序分数，并标记未来环境变量是否超出训练样本的单变量范围。该标记不是多变量环境新颖性检验，也不是置信区间。
 
-- [研究方案与 Nature / Science 论文对照](docs/Nature_Science调研与研究设计.md)
-- [四物种计算前写入 Git 的固定方案](docs/候选物种与预先方案.md)
-- [四物种完整结果与复现](docs/四物种实测结果.md)
-- [项目提交可直接使用的单段文字](docs/参赛说明模板.md)
-- [数据卡与许可](docs/数据卡与引用.md) · [操作与截图](docs/操作与提交手册.md)
+第二轮方案在计算七种候选之前确定。此前已查看第一轮四种树及石栎的保留集结果，因此整体分析属于多轮探索，而非全程盲法验证。空间块没有缓冲区，相邻块可能分属不同数据集；保留集和训练集来自同一来源。AUC 同时受研究范围、背景抽样和物种观测过程影响，不宜用作物种间预测能力的直接排名。
 
-## 已实现的流程
+## 结果
 
-1. GBIF 物种匹配和搜索 API 快照、过滤及每气候像元去重；为每个物种输出清洗统计。
-2. 当前气候 BIO1、BIO6、BIO12、BIO14；固定采样2,000个有效背景网格，2°空间块；训练区五折比较标准化逻辑回归和随机森林。
-3. 随机森林按预先规则筛选物种，再一次性评估保留块；公开所有候选的各折结果，不隐藏失败。
-4. BCC-CSM2-MR SSP2-4.5 2041–2060 相对分数及单变量范围外诊断；即使门槛失败也能生成带明显警告的管线演示。
-5. 本地HTML、JSON、诊断图及GeoTIFF；单元测试和合成端到端测试。无GPU要求。
+| 物种 | 查询获取记录 | 气候有效出现网格 | 森林五折 AUC | 均值 |
+|---|---:|---:|---|---:|
+| 中华竹鹧鸪 *Bambusicola thoracicus* | 5,000 | 273 | 0.622 / 0.728 / 0.662 / 0.612 / 0.674 | 0.660 |
+| 红耳鹎 *Pycnonotus jocosus* | 5,000 | 少于 20 | — | — |
+| *Pycnonotus xanthorrhous* | 5,000 | 58 | 0.826 / 0.745 / 0.685 / 无法计算 / 0.631 | — |
+| 白头鹎 *Pycnonotus sinensis* | 5,000 | 少于 20 | — | — |
+| 白鹇 *Lophura nycthemera* | 4,186 | 282 | 0.782 / 0.732 / 0.816 / 0.670 / 0.693 | 0.739 |
+| 东方乌毛蕨 *Blechnopsis orientalis* | 758 | 94 | 0.319 / 0.621 / 0.475 / 0.436 / 0.767 | 0.524 |
+| 密蒙花 *Buddleja officinalis* | 642 | 少于 20 | — | — |
 
-此前木荷双变量试点保留在 `src/southclimate/cli.py` 和 `assets/pilot_results.json`，其五折与新实验的训练区五折不同，**不能直接当作变量改进的对照实验**。CSTD 种子质量实验尚未加入本项目，也不证明石栎传播或迁移。
+表中“少于 20”表示获取并清洗后气候有效网格数不足以拟合，不表示当地物种稀少。*P. xanthorrhous* 的第四折没有出现样本，无法计算该折 AUC。白鹇训练区五折出现网格数依次为 46、38、57、41、59；空间保留集包含 41 个出现网格和 503 个背景网格，AUC 为 0.650851、平均精度为 0.186106，AUC 低于 0.70 的参考阈值。未来情景中，有效网格的 1.945% 至少有一个变量超出训练样本相应变量的取值范围。未来分数不直接描述扩散、定殖、遗传适应或保护成效。
 
-## 从零运行（需要联网，个人电脑）
+第一轮四种树的森林训练区 AUC 均值依次为木荷 0.673、石栎 0.714、甜槠 0.659 和青冈 0.658。石栎保留集 AUC 为 0.644。各物种逐折数值、清洗计数与输入哈希见 [`assets/七物种跨类群筛选结果.json`](assets/七物种跨类群筛选结果.json) 和 [`assets/四物种筛选结果.json`](assets/四物种筛选结果.json)。搜索 API 结果可能随时间改变，哈希仅能核验已有数据，不能恢复原始快照。
 
-需要 Python 3.11–3.13 和数 GB 空间。当前四物种流程已在 Linux / Python 3.13 测试；新版本尚未手动测试 Windows 和 macOS。命令在仓库根目录执行。安装前先阅读 [WorldClim条款](https://worldclim.org/about.html)、[GBIF引用说明](https://www.gbif.org/citation-guidelines)：GBIF 各数据集许可不同；WorldClim 数据的再分发及商业用途需要许可。`--accept-worldclim-terms` 表示你已经自行阅读并确认使用条件。
+## 环境配置与运行
 
-**Windows PowerShell**
+代码在 Linux、Python 3.13.18 环境运行。Windows 和 macOS 以下命令提供安装路径，运行环境可能存在差异。项目支持 Python 3.11–3.13，不需要 GPU。使用前请阅读 [GBIF 引用指南](https://www.gbif.org/citation-guidelines)及 [WorldClim 使用条款](https://worldclim.org/about.html)：各 GBIF 数据集许可不同，WorldClim 再分发与商业用途受到限制；代码的 MIT 许可证不覆盖第三方数据。
 
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-tested.txt
-.\.venv\Scripts\python.exe -m pip install --no-deps -e .
-.\.venv\Scripts\python.exe -m pytest -q --disable-warnings
-.\.venv\Scripts\python.exe tools/get_climate.py --accept-worldclim-terms
-.\.venv\Scripts\python.exe -m southclimate.screening fetch
-.\.venv\Scripts\python.exe -m southclimate.screening run
-```
-
-**macOS / Linux**
+macOS / Linux：
 
 ```bash
 python3 -m venv .venv
@@ -59,24 +48,33 @@ python3 -m venv .venv
 .venv/bin/python -m pip install --no-deps -e .
 .venv/bin/python -m pytest -q --disable-warnings
 .venv/bin/python tools/get_climate.py --accept-worldclim-terms
-.venv/bin/python -m southclimate.screening fetch
-.venv/bin/python -m southclimate.screening run
+.venv/bin/python -m southclimate.broad fetch
+.venv/bin/python -m southclimate.broad run
 ```
 
-打开 `outputs/screening/index.html`。`screening_results.json` 有每折 AUC、样本量、过滤统计与输入哈希；`assets/四物种筛选结果.json` 是本次实测的非原始数据摘要。API 快照可能改变，重新运行数字不一定一致。严格复现需依法私下保存原始记录、气候数据和完整环境；哈希本身无法还原数据。
+Windows PowerShell：
 
-下载器从官方源获取当前19变量和未来19变量的ZIP，但只保留必要栅格；格网/CRS不一致时程序拒绝运行，不会自动重采样。`data/raw/`、`data/climate/` 和 `outputs/` 默认不进 Git。禁止把未经许可的 GBIF 坐标、WorldClim 栅格、模型结果地图、私人材料或 token 上传公开仓库。软件 MIT 许可不覆盖第三方数据。
-
-## 文件结构
-
-```text
-src/southclimate/     当前/未来栅格、GBIF、模型、筛选与报告
-assets/               本次实测汇总 JSON（不含原始坐标或气候栅格）
-docs/                 文献、预先方案、结果、实测截图和提交说明
-tools/get_climate.py  从官方获取本地气候数据
-tests/                代码单测与合成端到端测试
-.github/workflows/    GitHub Actions 自动测试
-data/ outputs/        本地生成；默认不提交
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-tested.txt
+.\.venv\Scripts\python.exe -m pip install --no-deps -e .
+.\.venv\Scripts\python.exe -m pytest -q --disable-warnings
+.\.venv\Scripts\python.exe tools/get_climate.py --accept-worldclim-terms
+.\.venv\Scripts\python.exe -m southclimate.broad fetch
+.\.venv\Scripts\python.exe -m southclimate.broad run
 ```
 
-**正式发表或参赛前**，应使用合法正式下载并列真实GBIF DOI及发布方、核对物种名与野生状态、定义可达区域、评估观测偏差、做带缓冲空间切分、加入独立样地和多模式情景；不足时继续弃判。不要根据一条气候分数推算种子传播、实际迁移或遗传适应。
+`--accept-worldclim-terms` 表示使用者已阅读并确认适用条款。脚本从官方来源获取栅格；输入网格和坐标系不一致时中止，不自动重采样。记录快照位于 `data/raw/broad/`，本地报告及栅格结果位于 `outputs/broad/`；这些目录不纳入版本跟踪。第一轮运行命令为 `python -m southclimate.screening fetch` 和 `python -m southclimate.screening run`。正式引用 GBIF 数据应使用合规下载的 DOI 并核对数据集许可；搜索 API 快照没有正式下载 DOI。
+
+## 局限与研究方向
+
+模型没有显式校正空间调查强度，未知野生状态和位置误差可影响结果。部分物种记录的服务器截断可能改变区域代表性。空间分块验证与保留集不能替代独立样地、独立数据来源或时间外推验证。环境模型未纳入土地利用、物种相互作用及扩散过程，单一气候情景不能代表情景不确定性。进一步研究可引入明确的物种可达区、观测过程建模、带缓冲空间分块、多气候模式和独立样地数据。白鹇已有分布建模研究，本项目不主张该物种分布模型的首创性。
+
+## 参考文献
+
+1. GBIF. [Citation guidelines](https://www.gbif.org/citation-guidelines).
+2. WorldClim. [About WorldClim and terms of use](https://worldclim.org/about.html).
+3. Hijmans RJ. Cross-validation of species distribution models: removing spatial sorting bias and calibration with a null model. *Ecology* (2012). [doi:10.1890/11-0826.1](https://doi.org/10.1890/11-0826.1).
+4. Lobo JM, Jiménez-Valverde A, Real R. AUC: a misleading measure of the performance of predictive distribution models. *Global Ecology and Biogeography* (2008). [doi:10.1111/j.1466-8238.2007.00358.x](https://doi.org/10.1111/j.1466-8238.2007.00358.x).
+5. Roberts DR et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography* (2017). [全文](https://www.wsl.ch/lud/biodiversity_events/papers/Roberts_et_al-2017-Ecography.pdf).
+6. 白鹇分布模型研究. *Diversity* 17(12), 836 (2025). [论文](https://www.mdpi.com/1424-2818/17/12/836).

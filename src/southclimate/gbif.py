@@ -9,12 +9,12 @@ API = 'https://api.gbif.org/v1'
 COLUMNS = ['key','speciesKey','species','decimalLongitude','decimalLatitude','year','coordinateUncertaintyInMeters','basisOfRecord','establishmentMeans','occurrenceStatus','datasetKey','license','issues','countryCode']
 
 
-def fetch(name, out, limit=1500, country='CN'):
+def fetch(name, out, limit=1500, country='CN', kingdom='Plantae'):
     if limit < 1 or limit > 100000:
         raise ValueError('limit must be in 1..100000')
     out = Path(out); out.parent.mkdir(parents=True, exist_ok=True)
     s = requests.Session(); s.headers['User-Agent'] = 'SouthClimateResearchPrototype/0.1 (GBIF pilot)'
-    match = s.get(API + '/species/match', params={'name':name, 'kingdom':'Plantae'}, timeout=30)
+    match = s.get(API + '/species/match', params={'name':name, 'kingdom':kingdom}, timeout=30)
     match.raise_for_status(); match = match.json()
     if match.get('matchType') != 'EXACT' or match.get('rank') != 'SPECIES':
         raise ValueError('No exact species-level match: review taxon manually')
@@ -29,6 +29,6 @@ def fetch(name, out, limit=1500, country='CN'):
         w=csv.DictWriter(f,fieldnames=COLUMNS); w.writeheader()
         for row in rows:
             clean={k:row.get(k,'') for k in COLUMNS}; clean['issues']=';'.join(row.get('issues',[])); w.writerow(clean)
-    meta={'requested_name':name,'match':match,'query':{'taxonKey':key,'country':country,'hasCoordinate':True,'hasGeospatialIssue':False,'max_records':limit},'total_api_at_query':total,'downloaded':len(rows),'note':'Search API convenience sample in server order, not a GBIF DOI download; API results may change and may not be redistributable.'}
+    meta={'requested_name':name,'match':match,'query':{'taxonKey':key,'country':country,'kingdom':kingdom,'hasCoordinate':True,'hasGeospatialIssue':False,'max_records':limit},'total_api_at_query':total,'downloaded':len(rows),'note':'Search API convenience sample in server order, not a GBIF DOI download; API results may change and may not be redistributable.'}
     out.with_suffix('.meta.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding='utf-8')
     return meta
