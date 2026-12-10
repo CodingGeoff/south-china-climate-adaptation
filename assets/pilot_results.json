@@ -1,0 +1,156 @@
+{
+  "version": "0.1.0",
+  "species": "Schima superba",
+  "bbox_wgs84": [
+    103,
+    17,
+    123,
+    30
+  ],
+  "occurrence_years": [
+    1980,
+    2024
+  ],
+  "climate_baseline": "1970–2000",
+  "future": "BCC-CSM2-MR SSP245 2041–2060",
+  "features": [
+    "BIO1",
+    "BIO12"
+  ],
+  "seed": 2026,
+  "background_sampling": "uniform valid raster cells in rectangle, excluding occupied cells; not absences",
+  "spatial_block_degrees": 2,
+  "sample_counts": {
+    "presence_cells": 80,
+    "background_cells": 2000,
+    "blocks": 61
+  },
+  "cleaning_counts": {
+    "input": 1264,
+    "outside_year": 955,
+    "outside_bounds": 113,
+    "unknown_establishment_retained": 164,
+    "retained_grid_cells": 80,
+    "unknown_uncertainty_retained": 109,
+    "poor_uncertainty": 5,
+    "duplicate_cell": 79,
+    "missing_coordinate_or_year": 32
+  },
+  "spatial_cv": [
+    {
+      "fold": 1,
+      "train_presence": 70,
+      "test_presence": 10,
+      "test_background": 406,
+      "train_blocks": 49,
+      "test_blocks": 12,
+      "status": "ok",
+      "models": {
+        "logistic": {
+          "auc": 0.5435960591133004,
+          "average_precision": 0.031436884096138235
+        },
+        "forest": {
+          "auc": 0.44224137931034485,
+          "average_precision": 0.02405448295323067
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "train_presence": 63,
+      "test_presence": 17,
+      "test_background": 400,
+      "train_blocks": 48,
+      "test_blocks": 13,
+      "status": "ok",
+      "models": {
+        "logistic": {
+          "auc": 0.633235294117647,
+          "average_precision": 0.05524624494793319
+        },
+        "forest": {
+          "auc": 0.695,
+          "average_precision": 0.07844628133666647
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "train_presence": 65,
+      "test_presence": 15,
+      "test_background": 401,
+      "train_blocks": 49,
+      "test_blocks": 12,
+      "status": "ok",
+      "models": {
+        "logistic": {
+          "auc": 0.5379883624272652,
+          "average_precision": 0.05691975782144715
+        },
+        "forest": {
+          "auc": 0.5428927680798006,
+          "average_precision": 0.046070098436105725
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "train_presence": 59,
+      "test_presence": 21,
+      "test_background": 394,
+      "train_blocks": 49,
+      "test_blocks": 12,
+      "status": "ok",
+      "models": {
+        "logistic": {
+          "auc": 0.4800580130529369,
+          "average_precision": 0.07256400378553836
+        },
+        "forest": {
+          "auc": 0.5458061397147692,
+          "average_precision": 0.14999460059786532
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "train_presence": 63,
+      "test_presence": 17,
+      "test_background": 399,
+      "train_blocks": 49,
+      "test_blocks": 12,
+      "status": "ok",
+      "models": {
+        "logistic": {
+          "auc": 0.6336429308565532,
+          "average_precision": 0.054565749831334456
+        },
+        "forest": {
+          "auc": 0.6171310629514964,
+          "average_precision": 0.06786810211414443
+        }
+      }
+    }
+  ],
+  "exploratory_gate": {
+    "passed": false,
+    "reason": "Spatial CV gate failed: mean AUC < 0.70 or some fold < 0.50."
+  },
+  "future_outside_univariate_range_fraction": 0.017306741387835833,
+  "input_sha256": {
+    "gbif_snapshot": "e8f3ba732b94d2693e88ef3501d72f4ca250d69752c6ee3887ec564455f63fa7",
+    "current_bio1": "f61633ffac9d44ed220442b3f7171a06f931726668bfbe9d07d53700b257d8cf",
+    "current_bio12": "1e823e951ace0186c6eadd7368b4d0385c8f51cc952282c0f2d640bf7790fea5",
+    "future_stack": "24d85e4cb8465a7412e300c2cb4e28de6f8d535d0d3b49273afe2ecdcf5f968e"
+  },
+  "caveats": [
+    "search API convenience sample, not download DOI",
+    "climate baseline differs from many record years",
+    "unknown cultivation and uncertainty retained",
+    "rectangle is not accessible area",
+    "scores are not occurrence probabilities",
+    "single scenario; no independent ground truth",
+    "novelty is univariate range only, not MESS"
+  ]
+}

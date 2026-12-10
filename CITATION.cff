@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "This prototype has no formal publication yet. Cite the GBIF download and WorldClim sources separately."
+title: "South China Climate Suitability Research Prototype"
+type: software
+version: 0.1.0
+authors:
+  - name: SouthClimate project contributors
