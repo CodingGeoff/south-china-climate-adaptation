@@ -23,3 +23,9 @@
 - Guangzhou avian checklist. https://avibase.bsc-eoc.org/checklist.jsp?region=CNgdgu
 - Hong Kong Biodiversity Information Hub. https://bih.gov.hk/en/hong-kong-species/birds/index.html
 - Jiang et al. (2025). Bird functional traits along a Guangzhou urbanization gradient. *Global Ecology and Conservation*. https://doi.org/10.1016/j.gecco.2025.e03873
+
+## 后续年份比较
+
+十种鸟类的训练区和选中物种的空间保留集结果揭示后，追加后续年份评价。使用已选物种 *Orthotomus sutorius*，在相同国家代码与空间范围内查询 2025 年记录，接口上限仍为 5,000。模型使用 1980–2024 年既有快照全部样本拟合，不使用 2025 年记录拟合。2025 年出现网格只纳入未出现在既有训练样本（包括其背景网格）中的有效气候网格；同时从有效气候网格中排除既有训练样本和全部 2025 年出现网格，种子 2026 随机抽取最多 2,000 个背景网格，分别计算森林和最近既有出现网格距离零模型的 AUC。若未见新出现网格或背景为空，则无法计算；少于 5 个新出现网格仅作描述。此分析以新的网格和年份为评价对象，数据发布来源仍可能重叠，同源机会性记录不等同独立样地、缺失调查或完整的生态验证。因研究对象在其他结果已知后选定，后续年份结果同样不能消除多轮物种筛选偏差。
+
+训练区和空间保留集背景抽样是在排除全部已知出现网格后进行，后者包含保留集出现网格；因而空间保留集评价并非严格标签盲法。2025 年记录不用于形成历史训练背景，后续年份分析的背景仍不能代表真实缺失。
